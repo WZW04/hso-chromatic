@@ -1,4 +1,4 @@
-import HSO.Attain
+import HSO.Graph.Attain
 
 /-! # Four extra edges can decrease HSO at fixed chromatic number -/
 

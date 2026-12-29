@@ -1,7 +1,7 @@
-import HSO.Core
-import HSO.Outside
-import HSO.Equality
-import HSO.Graph
+import HSO.Bounds.Core
+import HSO.Bounds.Outside
+import HSO.Bounds.Equality
+import HSO.Graph.Coloring
 
 /-! The upper bound and all of its equality conditions. -/
 namespace HSO

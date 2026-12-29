@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="262" viewBox="0 0 900 262" role="img" aria-labelledby="title desc">
+  <title id="title">Four extra edges lower the hyperbolic Sombor index</title>
+  <desc id="desc">Each panel has a clique of five vertices and four independent vertices to its right. They share three neighbors on the left panel and four on the right. Dashed edges are new.</desc>
+  <rect width="900" height="262" rx="12" fill="#f5f8fa"/>
+  <path d="M450 16V246" stroke="#cbd7de"/>
+  <g font-family="DejaVu Sans, sans-serif" fill="#18324a">
+    <g transform="translate(0,0)">
+      <text x="32" y="34" font-size="19" font-weight="bold">r = 3</text>
+      <text x="412" y="34" text-anchor="end" font-size="17">22 edges</text>
+      <path d="M143 61L179 110 M143 61L177 163 M143 61L145 209 M143 61L57 133 M179 110L177 163 M179 110L145 209 M179 110L57 133 M177 163L145 209 M177 163L57 133 M145 209L57 133" fill="none" stroke="#687f95" stroke-width="1.8"/>
+      <path d="M143 61L350 66 M143 61L350 112 M143 61L350 158 M143 61L350 204 M179 110L350 66 M179 110L350 112 M179 110L350 158 M179 110L350 204 M177 163L350 66 M177 163L350 112 M177 163L350 158 M177 163L350 204" fill="none" stroke="#237c76" stroke-width="1.7"/>
+      <circle cx="143" cy="61" r="8.5" fill="#087369" stroke="#fff" stroke-width="2.5"/>
+      <circle cx="179" cy="110" r="8.5" fill="#087369" stroke="#fff" stroke-width="2.5"/>
+      <circle cx="177" cy="163" r="8.5" fill="#087369" stroke="#fff" stroke-width="2.5"/>
+      <circle cx="145" cy="209" r="8.5" fill="#314b65" stroke="#fff" stroke-width="2.5"/>
+      <circle cx="57" cy="133" r="8.5" fill="#314b65" stroke="#fff" stroke-width="2.5"/>
+      <circle cx="350" cy="66" r="8.5" fill="#fff" stroke="#087369" stroke-width="2.5"/>
+      <circle cx="350" cy="112" r="8.5" fill="#fff" stroke="#087369" stroke-width="2.5"/>
+      <circle cx="350" cy="158" r="8.5" fill="#fff" stroke="#087369" stroke-width="2.5"/>
+      <circle cx="350" cy="204" r="8.5" fill="#fff" stroke="#087369" stroke-width="2.5"/>
+      <text x="225" y="243" font-weight="bold" font-size="20" text-anchor="middle">HSO ≈ 53.24928</text>
+    </g>
+    <g transform="translate(450,0)">
+      <text x="32" y="34" font-size="19" font-weight="bold">r = 4</text>
+      <text x="412" y="34" text-anchor="end" font-size="17">26 edges</text>
+      <path d="M143 61L179 110 M143 61L177 163 M143 61L145 209 M143 61L57 133 M179 110L177 163 M179 110L145 209 M179 110L57 133 M177 163L145 209 M177 163L57 133 M145 209L57 133" fill="none" stroke="#687f95" stroke-width="1.8"/>
+      <path d="M143 61L350 66 M143 61L350 112 M143 61L350 158 M143 61L350 204 M179 110L350 66 M179 110L350 112 M179 110L350 158 M179 110L350 204 M177 163L350 66 M177 163L350 112 M177 163L350 158 M177 163L350 204" fill="none" stroke="#237c76" stroke-width="1.7"/>
+      <path d="M145 209L350 66 M145 209L350 112 M145 209L350 158 M145 209L350 204" fill="none" stroke="#c34c18" stroke-width="2.5" stroke-dasharray="7 4"/>
+      <circle cx="143" cy="61" r="8.5" fill="#087369" stroke="#fff" stroke-width="2.5"/>
+      <circle cx="179" cy="110" r="8.5" fill="#087369" stroke="#fff" stroke-width="2.5"/>
+      <circle cx="177" cy="163" r="8.5" fill="#087369" stroke="#fff" stroke-width="2.5"/>
+      <circle cx="145" cy="209" r="8.5" fill="#087369" stroke="#fff" stroke-width="2.5"/>
+      <circle cx="57" cy="133" r="8.5" fill="#314b65" stroke="#fff" stroke-width="2.5"/>
+      <circle cx="350" cy="66" r="8.5" fill="#fff" stroke="#087369" stroke-width="2.5"/>
+      <circle cx="350" cy="112" r="8.5" fill="#fff" stroke="#087369" stroke-width="2.5"/>
+      <circle cx="350" cy="158" r="8.5" fill="#fff" stroke="#087369" stroke-width="2.5"/>
+      <circle cx="350" cy="204" r="8.5" fill="#fff" stroke="#087369" stroke-width="2.5"/>
+      <text x="225" y="243" font-weight="bold" font-size="20" text-anchor="middle">HSO ≈ 53.20664</text>
+    </g>
+  </g>
+</svg>

@@ -1,5 +1,5 @@
-import HSO.Sums
-import HSO.Bounds
+import HSO.Bounds.Sums
+import HSO.Bounds.Weights
 
 /-! Sum estimates for the edges with an endpoint outside the high-degree set. -/
 namespace HSO

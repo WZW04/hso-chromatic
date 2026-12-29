@@ -1,8 +1,9 @@
-import HSO.Upper
-import HSO.Best
-import HSO.Boundary
-import HSO.Counterexample
-import HSO.Edges
+import HSO.Graph.Attain
+import HSO.Bounds.Upper
+import HSO.Optimization.Best
+import HSO.Graph.Boundary
+import HSO.Graph.Counterexample
+import HSO.Graph.Edges
 
 /-!
 # Maximum hyperbolic Sombor index with prescribed order and chromatic number

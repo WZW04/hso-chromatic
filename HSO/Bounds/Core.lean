@@ -1,5 +1,5 @@
-import HSO.Bounds
-import HSO.Sums
+import HSO.Bounds.Weights
+import HSO.Bounds.Sums
 
 /-! # Edges with both endpoints in the core
 

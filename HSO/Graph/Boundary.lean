@@ -1,4 +1,4 @@
-import HSO.Graph
+import HSO.Graph.Coloring
 
 /-! # Boundary cases for connected graphs -/
 

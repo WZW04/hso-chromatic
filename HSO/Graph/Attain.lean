@@ -1,4 +1,4 @@
-import HSO.Graph
+import HSO.Graph.Coloring
 
 /-!
 # Attainment by the clique-and-hubs model

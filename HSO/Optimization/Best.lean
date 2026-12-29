@@ -1,5 +1,5 @@
-import HSO.Bounds
-import HSO.Unique
+import HSO.Bounds.Weights
+import HSO.Optimization.Unique
 
 /-! # Extending the strict optimum to both endpoints -/
 

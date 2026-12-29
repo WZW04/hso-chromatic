@@ -1,4 +1,4 @@
-import HSO.Sums
+import HSO.Bounds.Sums
 
 /-! # Recovering the extremal graph from equality in the estimates -/
 
