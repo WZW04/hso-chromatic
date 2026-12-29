@@ -5,7 +5,7 @@
 **Research preprint, 30 December 2026.** This note addresses [Problem 2 of Das and Ahmad](https://arxiv.org/pdf/2510.23460#page=24). Among connected simple graphs with the same number of vertices and the same chromatic number, which one maximizes the hyperbolic Sombor index?
 
 $$
-\operatorname{HSO}(G)=\sum_{uv\in E(G)}
+\mathrm{HSO}(G)=\sum_{uv\in E(G)}
 \frac{\sqrt{d_u^2+d_v^2}}{\min(d_u,d_v)}.
 $$
 

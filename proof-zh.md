@@ -8,7 +8,7 @@
 
 $$
 w(x,y)=\frac{\sqrt{x^2+y^2}}{\min(x,y)},\qquad
-\operatorname{HSO}(G)=\sum_{uv\in E(G)} w(d_u,d_v).
+\mathrm{HSO}(G)=\sum_{uv\in E(G)} w(d_u,d_v).
 $$
 
 若 $n=k$，只有完全图 $K_n$ 符合条件。以下设 $2\le k<n$。
@@ -47,9 +47,9 @@ $$
 
 $$
 4\sqrt{73}>14\sqrt5+2\sqrt2
-\ \Longleftrightarrow\ 
+\quad\Longleftrightarrow\quad
 180>56\sqrt{10}
-\ \Longleftrightarrow\ 
+\quad\Longleftrightarrow\quad
 32400>31360 .
 $$
 
@@ -61,7 +61,7 @@ $$
 
 $C$ 中每个顶点的度数至少为 $t$。否则全图至多有 $k-1$ 个顶点度数不低于 $k-1$。先给这些顶点分配互不相同的颜色，再依次给其余顶点涂色。后者每个至多有 $k-2$ 个邻居，故总能从 $k-1$ 种颜色中选出可用的一种，与染色数为 $k$ 矛盾。
 
-对 $i\in C$，记 $m_i$ 为它在 $C$ 中除自身外未相邻的顶点数，$e_i$ 为它在 $L$ 中的邻居数。对 $v\in L$，记 $c_v$ 为它在 $C$ 中的邻居数。设 $C$ 内缺了 $M$ 条边，$L$ 内有 $\ell$ 条边。于是
+对 $i\in C$，记 $m_i$ 为它在 $C$ 中除自身外未相邻的顶点数， $e_i$ 为它在 $L$ 中的邻居数。对 $v\in L$，记 $c_v$ 为它在 $C$ 中的邻居数。设 $C$ 内缺了 $M$ 条边， $L$ 内有 $\ell$ 条边。于是
 
 $$
 d_i=t+e_i-m_i,\quad 0\le m_i\le e_i\le h,\quad
@@ -91,7 +91,7 @@ W_C\le\sqrt2\left(\binom{k}{2}-M\right)
 +\frac{\lambda}{h}\left(\sum_{v\in L}c_v(k-c_v)+2tM\right). \tag{1}
 $$
 
-**其余所有边。** 若 $v\in L$ 与 $i\in C$ 相邻，则 $d_v\le d_i$。在 $d_i\le y\le N$ 上，$w(d_v,y)$ 的右导数为 $y/(d_v\sqrt{d_v^2+y^2})$，至少是 $1/(\sqrt2 N)$。从 $d_i$ 积分到 $N$，得到
+**其余所有边。** 若 $v\in L$ 与 $i\in C$ 相邻，则 $d_v\le d_i$。在 $d_i\le y\le N$ 上， $w(d_v,y)$ 的右导数为 $y/(d_v\sqrt{d_v^2+y^2})$，至少是 $1/(\sqrt2 N)$。从 $d_i$ 积分到 $N$，得到
 
 $$
 w(d_v,d_i)\le F(d_v)/d_v-\frac{N-d_i}{\sqrt2 N}.
@@ -104,7 +104,7 @@ W_{\mathrm{out}}\le\sum_{v\in L} F(d_v)-\sqrt2\ell
 -\frac{1}{\sqrt2 N}\sum_{i\in C}e_i(h-e_i+m_i).
 $$
 
-在 $[0,N]$ 上，$F'(x)=x/F(x)\le1/\sqrt2$，且只有在右端点取等。于是 $F(d_v)\le F(c_v)+(d_v-c_v)/\sqrt2$，当 $d_v>c_v$ 时严格小于。再利用
+在 $[0,N]$ 上， $F'(x)=x/F(x)\le1/\sqrt2$，且只有在右端点取等。于是 $F(d_v)\le F(c_v)+(d_v-c_v)/\sqrt2$，当 $d_v>c_v$ 时严格小于。再利用
 
 $$
 e_i(h-e_i+m_i)=hm_i+(e_i-m_i)(h-e_i)\ge hm_i,
@@ -123,7 +123,7 @@ $$
 将式 (1) 和式 (2) 相加，
 
 $$
-\operatorname{HSO}(G)\le\sqrt2\binom{k}{2}
+\mathrm{HSO}(G)\le\sqrt2\binom{k}{2}
 +\frac1h\sum_{v\in L}\Phi(c_v)
 +2M\left(\frac{t\lambda}{h}-\frac1{\sqrt2}-\frac{h}{\sqrt2 N}\right).
 $$
@@ -140,7 +140,7 @@ $$
 
 上面的平均值不超过 $\Phi$ 在整数 $0,\ldots,k$ 上的最大值。两个端点可以排除。显然 $\Phi(1)>\Phi(0)$。由于 $k\le N$，又有 $F(k)-F(t)\le1/\sqrt2<t\lambda/h$，所以 $\Phi(t)>\Phi(k)$。这就得到定理中的上界。
 
-要达到上界，必须有 $M=0$，故 $C$ 是完全图、所有 $m_i=0$。再由式 (2) 的取等条件得到，$L$ 中没有边，且每个 $e_i$ 只能为 $0$ 或 $h$。因此 $L$ 中所有顶点都与 $C$ 中同一组顶点相连，极值图只能是 $J_{n,k}(r)$。
+要达到上界，必须有 $M=0$，故 $C$ 是完全图、所有 $m_i=0$。再由式 (2) 的取等条件得到， $L$ 中没有边，且每个 $e_i$ 只能为 $0$ 或 $h$。因此 $L$ 中所有顶点都与 $C$ 中同一组顶点相连，极值图只能是 $J_{n,k}(r)$。
 
 ## 四、排除两个相邻整数并列
 
@@ -166,7 +166,7 @@ $$
 2b=h^2(2N^2+r^2+(r+1)^2)-a^2(3+N^2/t^2).
 $$
 
-因为 $2b>2N^2+2r^2-3r^2-N^2=N^2-r^2>0$，所以 $b$ 是非零有理数。又因为 $U^2,V^2$ 都是有理数，$U+V=(U^2-V^2)/b$ 也是有理数。结合 $U-V=b$ 可知 $U$ 是有理数。
+因为 $2b>2N^2+2r^2-3r^2-N^2=N^2-r^2>0$，所以 $b$ 是非零有理数。又因为 $U^2,V^2$ 都是有理数， $U+V=(U^2-V^2)/b$ 也是有理数。结合 $U-V=b$ 可知 $U$ 是有理数。
 
 但令 $B=N^2+r(r+1)$，直接展开得到
 
