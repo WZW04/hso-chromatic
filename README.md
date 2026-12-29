@@ -1,6 +1,6 @@
 # The maximum hyperbolic Sombor index at fixed chromatic number
 
-[Three-page proof (PDF)](hso-chromatic.pdf) · [LaTeX source](hso-chromatic.tex) · [中文证明](proof-zh.md) · [Exhaustive check](verify.py)
+[Three-page proof (PDF)](hso-chromatic.pdf) · [Lean 4 proof](HSO.lean) · [中文证明](proof-zh.md) · [Exhaustive check](verify.py)
 
 **Research preprint, 30 December 2026.** This note addresses [Problem 2 of Das and Ahmad](https://arxiv.org/pdf/2510.23460#page=24). Among connected simple graphs with the same number of vertices and the same chromatic number, which one maximizes the hyperbolic Sombor index?
 
@@ -37,6 +37,28 @@ Superscripts in the second column denote multiplicity. Adding four edges transfo
 
 Take the $k$ highest-degree vertices as a set $C$. A greedy coloring argument gives $d_i\ge k-1$ on $C$. Bound the weight inside $C$ using a convex chord, and charge the remaining edges to their endpoints outside $C$. Combining the two estimates gives a strictly negative coefficient for every missing edge inside $C$. Equality forces $C$ to be a clique, its complement in the vertex set to be independent, and all outside vertices to have the same neighborhood. The last step identifies a unique integer $r$.
 
+## Check the formal proof
+
+The project pins Lean and Mathlib to v4.19.0. With [elan](https://github.com/leanprover/elan) installed, run these commands from the repository root.
+
+~~~sh
+lake exe cache get
+lake build
+lake env lean -DwarningAsError=true Audit.lean
+~~~
+
+[HSO.maximum](HSO.lean) takes a finite vertex type of size $N+1$ and a parameter $0<t<N$. It proves existence of a unique optimal integer, attainment, the universal bound for connected graphs of chromatic number $t+1$, the equality characterization, and uniqueness up to graph isomorphism. The same file proves the complete-graph case, including one vertex.
+
+| Question | Lean source |
+|---|---|
+| What does the index measure? | [Definitions](HSO/Defs.lean) and [agreement with the unordered edge sum](HSO/Edges.lean) |
+| How do coloring and the construction enter? | [Graph](HSO/Graph.lean), [Boundary](HSO/Boundary.lean), [Attain](HSO/Attain.lean) |
+| Where does the sharp bound come from? | [Bounds](HSO/Bounds.lean), [Sums](HSO/Sums.lean), [Core](HSO/Core.lean), [Outside](HSO/Outside.lean), [Upper](HSO/Upper.lean) |
+| Why is the optimizer unique? | [Equality](HSO/Equality.lean), [Unique](HSO/Unique.lean), [Best](HSO/Best.lean) |
+| Can adding edges lower the index? | [Nine-vertex counterexample](HSO/Counterexample.lean) |
+
+[Audit.lean](Audit.lean) prints the main statements and checks the transitive axiom dependencies of all safe declarations in the proof modules, including private lemmas. It fails on any dependency outside Lean's standard `propext`, `Classical.choice` and `Quot.sound`.
+
 ## Reproduce the computation
 
 Python 3.10 or newer suffices. No third-party packages are required.
@@ -49,12 +71,6 @@ python verify.py
 The solver uses binary search and integer square-root intervals of increasing precision. The verifier is independent of the solver. It generates unlabeled simple graphs by adding a minimum-degree vertex, tests isomorphism exactly, computes the chromatic number by backtracking and evaluates edge weights with certified integer bounds. A comparison with overlapping bounds must pass an explicit isomorphism test.
 
 For orders 2 through 9, the verifier checked 273,192 connected isomorphism classes in 36 pairs of parameters. Each pair had exactly one extremal class, as predicted. See [the recorded run](verification.txt). These finite checks are supplementary. The proof applies to arbitrary orders.
-
-To compile the note with a standard TeX Live installation, run the following command twice.
-
-~~~sh
-pdflatex -halt-on-error hso-chromatic.tex
-~~~
 
 ## References and status
 
