@@ -47,4 +47,4 @@ lake env lean -DwarningAsError=true HSO/Audit.lean
 | Find the winner for given parameters | [Python solver and exhaustive checks](computation/) |
 | Compare the claim with earlier work | [Literature and GitHub search, 30 December 2026](paper/) |
 
-OpenAI Codex developed the argument and code. The Lean proof checks the stated theorem. Independent peer review is pending. No priority claim is made.
+The Lean proof checks the stated theorem. Independent peer review is pending. No priority claim is made.

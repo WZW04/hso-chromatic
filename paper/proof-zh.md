@@ -1,6 +1,6 @@
 # 固定顶点数和染色数时，哪张图的双曲 Sombor 指数最大？
 
-这是 Das 和 Ahmad 在[论文第 5 节、问题 2](https://arxiv.org/pdf/2510.23460#page=24)中提出的极值问题。以下给出一个候选证明。读者可以对照[英文短文](hso-chromatic.pdf)逐步核查。证明与程序由 OpenAI Codex 完成，尚未经过独立同行评审。
+这是 Das 和 Ahmad 在[论文第 5 节、问题 2](https://arxiv.org/pdf/2510.23460#page=24)中提出的极值问题。以下给出一个候选证明。读者可以对照[英文短文](hso-chromatic.pdf)逐步核查。本文尚未经过独立同行评审。
 
 [Lean 4 主定理](../HSO.lean)证明了最优整数的唯一性、最大值的可达性、全图上界和取等图的同构唯一性。[公理检查](../HSO/Audit.lean)覆盖全部证明模块，包括私有引理。[复现步骤见 README](../README.md#verification)。
 
