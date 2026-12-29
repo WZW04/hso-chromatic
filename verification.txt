@@ -1,0 +1,9 @@
+n=2: 2 unlabeled graphs, 1 connected, 1 unique extremizer
+n=3: 4 unlabeled graphs, 2 connected, 2 unique extremizers
+n=4: 11 unlabeled graphs, 6 connected, 3 unique extremizers
+n=5: 34 unlabeled graphs, 21 connected, 4 unique extremizers
+n=6: 156 unlabeled graphs, 112 connected, 5 unique extremizers
+n=7: 1044 unlabeled graphs, 853 connected, 6 unique extremizers
+n=8: 12346 unlabeled graphs, 11117 connected, 7 unique extremizers
+n=9: 274668 unlabeled graphs, 261080 connected, 8 unique extremizers
+n=9, k=5: 42636171526862 <= 1000000000000000 * (HSO(r=3) - HSO(r=4)) <= 42636171526910

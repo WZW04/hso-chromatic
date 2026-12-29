@@ -1,0 +1,183 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=22pt,headsep=14pt]{geometry}
+\usepackage{amsmath,amssymb,mathpazo,microtype}
+\usepackage[scaled=0.90]{helvet}
+\usepackage{fancyhdr,tikz}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{172D43}
+\definecolor{sea}{HTML}{00695F}
+\definecolor{pale}{HTML}{EAF5F2}
+\definecolor{muted}{HTML}{4B6171}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea,
+ pdftitle={The maximum hyperbolic Sombor index at fixed chromatic number}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{sea}\textbf{EXTREMAL GRAPH THEORY}}
+\fancyhead[R]{\sffamily\footnotesize\color{muted}Research note\quad / \quad 30 December 2026}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}Hyperbolic Sombor index \quad / \quad Das--Ahmad problem 2}
+\fancyfoot[R]{\sffamily\color{sea}\textbf{\thepage}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{sea}\leaders\hrule height .55pt\hfill}}
+\newcommand{\sect}[1]{\par\addvspace{7pt}{\color{sea}\sffamily\bfseries\large #1\par}\nobreak}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1}\enspace}
+\newcommand{\HSO}{\operatorname{HSO}}
+\newcommand{\rt}{\sqrt{2}}
+\newcommand{\graph}{J_{n,k}(r)}
+\raggedbottom
+\begin{document}
+\color{ink}
+{\fontsize{21}{24}\selectfont\bfseries The maximum hyperbolic Sombor index\\at fixed chromatic number\par}
+\vspace{2pt}
+Das and Ahmad [1, Problem 2] ask which connected simple graphs of order $n$ and chromatic number $k$ maximize
+\[
+ \HSO(G)=\sum_{uv\in E(G)} w(d_u,d_v),\qquad
+ w(x,y)=\frac{\sqrt{x^2+y^2}}{\min(x,y)},
+\]
+where $d_v$ is the degree of $v$. We give the maximum and identify a unique extremal graph. The number of universal vertices is the only parameter to optimize.
+
+\sect{1 \quad The extremal family}
+For $2\le k<n$, set $N=n-1$, $t=k-1$, $h=n-k=N-t$, and define
+\[
+ F(x)=\sqrt{N^2+x^2},\qquad \lambda=\frac{F(t)}t-\rt,\qquad
+ \Phi(x)=\lambda x(k-x)+hF(x).
+\]
+Build $\graph$ from a clique on $k$ vertices. Select $r$ members of the clique. Add $h$ pairwise nonadjacent vertices, each joined to precisely those $r$ members.
+
+\begingroup
+\setlength{\fboxsep}{9pt}
+\noindent\colorbox{pale}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}
+\lead{Theorem.} The maximum, over all connected simple graphs of order $n$ and chromatic number $k$, is
+\[
+ \rt\binom{k}{2}+\max_{r\in\{1,\ldots,t\}}\Phi(r).
+\]
+Exactly one integer $r$ attains this maximum. Up to isomorphism, $\graph$ for that $r$ is the only extremal graph.
+\end{minipage}}
+\endgroup
+
+For $1\le r\le t$, the clique forces $k$ colors and all new vertices can share the color of one unchosen clique vertex. The degrees in the three parts are $N,t,r$. Inside the clique, $r(k-r)$ edges have weight $\rt+\lambda$ and the rest have weight $\rt$. Each new vertex contributes $r\,w(r,N)=F(r)$. This gives the displayed value for each candidate. If $n=k$, only $K_n$ is possible, with index $\rt\binom n2$. This includes the one-vertex case.
+
+\sect{2 \quad A nine-vertex test}
+The upper bound in Patel and Baldaniya [2, Theorem 2.4] is the value at $r=t$. For $n=9$, $k=5$, that choice loses to $r=3$. The two graphs below differ by four edges.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm, block/.style={draw=sea,thick,rounded corners=3pt,fill=pale,minimum height=8mm,minimum width=13mm},link/.style={line width=1.6pt,draw=muted}]
+\foreach \x/\r/\s/\val in {0/3/2/53.24928,7.3/4/1/53.20664}{
+ \begin{scope}[shift={(\x,0)}]
+ \draw[link] (0,0)--(4.6,0);
+ \node[block] at (0,0) {$K_{\s}$};
+ \node[block,fill=sea,text=white] at (2.3,0) {$K_{\r}$};
+ \node[block] at (4.6,0) {$\overline{K}_4$};
+ \node[font=\small] at (2.3,-.8) {$r=\r \qquad \HSO\approx\val$};
+ \end{scope}}
+\end{tikzpicture}
+
+{\small\color{muted}Each link joins every vertex of its two blocks. The outside blocks have no edges between them.}
+\end{center}
+The exact difference is
+\[
+ (4\rt+6\sqrt5+4\sqrt{73})-(6\rt+20\sqrt5)
+ =4\sqrt{73}-14\sqrt5-2\rt>0,
+\]
+since squaring the two positive sides reduces the comparison to $180>56\sqrt{10}$. Adding the four edges completes a $5$-partite graph and decreases the index. Thus the subgraph comparison used in [2, p.\ 147] fails even for a spanning subgraph with the same chromatic number.
+
+\newpage
+\sect{3 \quad A bound with explicit equality conditions}
+Order the vertices by decreasing degree. Let $C$ consist of the first $k$ vertices, breaking ties arbitrarily, and let $L$ consist of the other $h$. Every vertex of $C$ has degree at least $t$. Otherwise at most $k-1$ vertices have degree at least $k-1$. Give them distinct colors and greedily extend to the rest with the same palette of $k-1$ colors, a contradiction.
+
+For $i\in C$, let $m_i$ count its missing neighbors in $C\setminus\{i\}$ and let $e_i$ count its neighbors in $L$. For $v\in L$, put $c_v=|N_G(v)\cap C|$. Write $M$ for the number of missing edges in $C$ and $\ell$ for the number of edges in $L$. Then
+\[
+ d_i=t+e_i-m_i,\qquad 0\le m_i\le e_i\le h,\qquad
+ \sum_{i\in C}m_i=2M,\qquad \sum_{v\in L}(d_v-c_v)=2\ell .
+\]
+
+\lead{Edges inside $C$.} For $t\le x\le y\le N$, put $z=y-x$. The convex function $\sqrt{1+(1+z/t)^2}$ lies below its chord on $[0,h]$, so
+\[
+ w(x,y)=\sqrt{1+(1+z/x)^2}\le\sqrt{1+(1+z/t)^2}\le\rt+\lambda z/h .
+\]
+Sum degree differences over all unordered pairs in $C$, including nonedges. Each missing incidence contributes at most $t$ to this bound. For the $e_i$ terms, each $v\in L$ distinguishes exactly $c_v(k-c_v)$ pairs by adjacency. The triangle inequality gives
+\[
+ \sum_{\{i,j\}\subset C}|d_i-d_j|
+ \le \sum_{\{i,j\}\subset C}|e_i-e_j|+2tM
+ \le \sum_{v\in L}c_v(k-c_v)+2tM .
+\]
+Consequently the total weight inside $C$ satisfies
+\begin{equation}
+ W_C\le\rt\left(\binom{k}{2}-M\right)
+       +\frac{\lambda}{h}\left(\sum_{v\in L} c_v(k-c_v)+2tM\right).
+ \label{core}
+\end{equation}
+
+\lead{All remaining edges.} For $v\in L$ adjacent to $i\in C$, we have $0<d_v\le d_i$. On $d_i\le y\le N$, the right derivative $y/(d_v\sqrt{d_v^2+y^2})$ of $w(d_v,y)$ is at least $1/(\rt\,d_v)\ge1/(\rt\,N)$. Integrating to $N$ gives
+\[
+ w(d_v,d_i)\le F(d_v)/d_v-(N-d_i)/(\rt\,N).
+\]
+For an edge of $L$ with endpoint degrees $x\le y$ we have $w(x,y)\le F(x)/x$ and $F(y)/y\ge\rt$. Thus its weight is at most $F(x)/x+F(y)/y-\rt$. Summing at the endpoints in $L$ gives
+\[
+ W_{\rm out}\le\sum_{v\in L}F(d_v)-\rt\,\ell
+ -\frac{1}{\rt\,N}\sum_{i\in C} e_i(h-e_i+m_i).
+\]
+Now $F'(x)=x/F(x)\le 1/\rt$ on $[0,N]$, strictly for $x<N$. Hence $F(d_v)\le F(c_v)+(d_v-c_v)/\rt$, strictly when $d_v>c_v$. Also,
+\[
+ e_i(h-e_i+m_i)=hm_i+(e_i-m_i)(h-e_i)\ge hm_i .
+\]
+It follows that
+\begin{equation}
+ W_{\rm out}\le \sum_{v\in L}F(c_v)-\frac{2Mh}{\rt\,N}.
+ \label{outer}
+\end{equation}
+Equality in \eqref{outer} requires $\ell=0$ and $(e_i-m_i)(h-e_i)=0$ for every $i\in C$.
+
+\newpage
+\sect{4 \quad Why the highest-degree vertices form a clique}
+Adding \eqref{core} and \eqref{outer} yields
+\[
+ \HSO(G)\le\rt\binom{k}{2}+\frac1h\sum_{v\in L}\Phi(c_v)
+   +2M\left(\frac{t\lambda}{h}-\frac1{\rt}-\frac{h}{\rt\,N}\right).
+\]
+The coefficient of $M$ is strictly negative. Indeed, rationalizing twice gives
+\[
+ 0<\frac{t\lambda}{h}-\frac1{\rt}
+ =\frac{h(N+t)}{\rt\,(\rt\,N+F(t))(F(t)+\rt\,t)}
+ <\frac{h}{\rt\,N},
+\]
+because $\rt\,N+F(t)>N+t$ and $F(t)+\rt\,t>N$.
+
+The average is bounded by the largest $\Phi(r)$ for integers $0\le r\le k$. The endpoint $0$ loses to $1$. At the other end,
+$\Phi(t)-\Phi(k)=t\lambda-h(F(k)-F(t))>0$
+since $t\lambda/h>1/\rt$ and $k\le N$. This proves the upper bound.
+
+Equality forces $M=0$, so $C$ is a clique. Equality in \eqref{outer} forces $L$ to be independent and each $e_i$ to be $0$ or $h$. Thus all vertices of $L$ have exactly the same neighborhood in $C$. Its size $r$ must maximize $\Phi$, and the construction in Section 1 attains equality.
+
+\sect{5 \quad Uniqueness of the integer maximizer}
+On $[0,k]$,
+\[
+ \Phi''(x)=-2\lambda+\frac{hN^2}{(N^2+x^2)^{3/2}}
+ \le -2\lambda+h/N<0
+\]
+by $t\lambda/h>1/\rt$ and $t<N$. Strict concavity allows only consecutive integers to tie for the maximum. Suppose $\Phi(r+1)=\Phi(r)$ for $1\le r<t$. Then $a=2r-t>0$ and
+\[
+ h(F(r+1)-F(r))=a(F(t)/t-\rt).
+\]
+Squaring and rearranging gives $U-V=b$, where
+\[
+ U=h^2F(r)F(r+1),\qquad V=\frac{a^2}{t}\rt\,F(t),\qquad
+ 2b=h^2(2N^2+r^2+(r+1)^2)-a^2(3+N^2/t^2).
+\]
+Here $b$ is rational and positive, since $a\le r<t$ implies $2b>2N^2+2r^2-3r^2-N^2>0$.
+Both $U^2$ and $V^2$ are rational, so $U+V=(U^2-V^2)/b$ is rational, forcing $U$ rational. But with $B=N^2+r(r+1)$ we have
+\[
+ B^2 < (F(r)F(r+1))^2=B^2+N^2 < (B+1)^2.
+\]
+An integer strictly between consecutive squares has irrational square root. This contradiction proves uniqueness. \hfill$\square$
+
+\lead{Computing the winner.} The differences $\Phi(r+1)-\Phi(r)$ strictly decrease and never vanish. Binary search finds the first negative difference, or returns $t$ if none exists.
+
+\sect{References}
+{\small
+[1] K. C. Das and S. Ahmad. \href{https://doi.org/10.46793/match.96-2.25125}{On Hyperbolic Sombor Index of Graphs}. \emph{MATCH Commun. Math. Comput. Chem.} \textbf{96} (2026), 513--544. Problem 2. \href{https://arxiv.org/abs/2510.23460}{arXiv:2510.23460}.\par
+[2] M. J. Patel and K. S. Baldaniya. \href{https://doi.org/10.9734/jamcs/2026/v41i42125}{Some Results on Hyperbolic Sombor Index}. \emph{J. Adv. Math. Comput. Sci.} \textbf{41} (2026), 144--152. Theorem 2.4.\par}
+\smallskip
+{\footnotesize\color{muted}\sffamily OpenAI Codex developed the argument and verification code. This preprint has not been independently peer reviewed or checked by a proof assistant.}
+\end{document}
